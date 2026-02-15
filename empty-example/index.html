@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💝 Valentine's Day Express 💝</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #0f0f1f 0%, #1a0f2e 50%, #2d0f2d 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #e0e0e0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 48px;
+      margin-bottom: 10px;
+      background: linear-gradient(45deg, #ff006e, #ffbe0b, #00d9ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 2px 4px rgba(255, 20, 147, 0.2);
+      animation: glow 2s ease-in-out infinite;
+      font-weight: 900;
+    }
+
+    @keyframes glow {
+      0%, 100% { filter: drop-shadow(0 0 5px rgba(255, 0, 110, 0.5)); }
+      50% { filter: drop-shadow(0 0 20px rgba(0, 217, 255, 0.8)); }
+    }
+
+    .subtitle {
+      color: #00d9ff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      font-style: italic;
+      text-shadow: 0 0 20px rgba(0, 217, 255, 0.4);
+    }
+
+    .site-description {
+      background: rgba(0, 217, 255, 0.08);
+      border: 2px solid #00d9ff;
+      border-radius: 15px;
+      padding: 25px;
+      max-width: 800px;
+      margin-bottom: 20px;
+      color: #993131;
+      line-height: 1.8;
+      box-shadow: 0 8px 32px rgba(0, 217, 255, 0.15);
+      backdrop-filter: blur(10px);
+    }
+
+    .site-description h3 {
+      color: #ffbe0b;
+      margin-bottom: 10px;
+      font-size: 18px;
+      text-shadow: 0 0 10px rgba(255, 190, 11, 0.3);
+    }
+
+    .site-description p {
+      margin: 8px 0;
+      font-size: 14px;
+      color: #d0d0d0;
+    }
+
+    .container {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 1400px;
+    }
+
+    #p5-container {
+      position: relative;
+      border: 4px solid #00d9ff;
+      box-shadow: 0 0 50px rgba(0, 217, 255, 0.4);
+      background: linear-gradient(135deg, #0a0a1a, #1f0f3f);
+      border-radius: 15px;
+    }
+
+    .control-panel {
+      background: rgba(20, 20, 50, 0.95);
+      border: 3px solid #00d9ff;
+      border-radius: 15px;
+      padding: 25px;
+      min-width: 320px;
+      box-shadow: 0 0 40px rgba(0, 217, 255, 0.25);
+      max-height: 800px;
+      overflow-y: auto;
+      backdrop-filter: blur(10px);
+    }
+
+    .control-section {
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid rgba(0, 217, 255, 0.2);
+    }
+
+    .control-section:last-child {
+      border-bottom: none;
+    }
+
+    .control-section h3 {
+      color: #00d9ff;
+      margin-bottom: 15px;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+    }
+
+    button {
+      background: linear-gradient(135deg, #ff006e, #ffbe0b);
+      color: #000;
+      border: none;
+      padding: 12px 20px;
+      margin: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      width: calc(100% - 16px);
+      font-size: 14px;
+      box-shadow: 0 5px 20px rgba(255, 0, 110, 0.4);
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #ffbe0b, #ff006e);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(255, 190, 11, 0.6);
+    }
+
+    button:active {
+      transform: translateY(-1px);
+    }
+
+    .slider-group {
+      margin: 15px 0;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #00d9ff;
+      font-weight: bold;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      margin: 10px 0;
+      cursor: pointer;
+      accent-color: #00d9ff;
+    }
+
+    .info-box {
+      background: rgba(0, 217, 255, 0.1);
+      border-left: 4px solid #00d9ff;
+      padding: 12px;
+      margin: 12px 0;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #d0d0d0;
+    }
+
+    .status {
+      color: #ffbe0b;
+      font-weight: bold;
+      margin-top: 8px;
+      display: block;
+      text-shadow: 0 0 10px rgba(255, 190, 11, 0.3);
+    }
+
+    .shop-section {
+      background: rgba(0, 217, 255, 0.05);
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 10px;
+      border: 1px solid rgba(0, 217, 255, 0.2);
+    }
+
+    .shop-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 12px 0;
+      padding: 10px;
+      background: rgba(255, 0, 110, 0.05);
+      border-radius: 5px;
+      border-left: 3px solid #ff006e;
+    }
+
+    .item-info {
+      flex: 1;
+    }
+
+    .item-name {
+      font-weight: bold;
+      color: #00d9ff;
+      font-size: 14px;
+    }
+
+    .item-price {
+      color: #ffbe0b;
+      font-size: 12px;
+      margin-top: 3px;
+    }
+
+    .buy-btn {
+      background: linear-gradient(135deg, #ff69b4, #ff1493);
+      padding: 8px 15px !important;
+      width: auto !important;
+      margin: 0 !important;
+      font-size: 12px !important;
+      min-width: 60px;
+    }
+
+    .buy-btn:hover {
+      background: linear-gradient(135deg, #ffb6d9, #ff69b4) !important;
+    }
+
+    .cart-display {
+      background: rgba(0, 217, 255, 0.1);
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+      text-align: center;
+      border: 1px solid rgba(0, 217, 255, 0.2);
+    }
+
+    .cart-total {
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffbe0b;
+      margin: 10px 0;
+      text-shadow: 0 0 10px rgba(255, 190, 11, 0.3);
+    }
+
+    .cart-items {
+      font-size: 12px;
+      color: #d0d0d0;
+      margin: 5px 0;
+    }
+
+    .bank-section {
+      background: linear-gradient(135deg, rgba(0, 217, 255, 0.05), rgba(255, 190, 11, 0.05));
+      border: 2px solid #ffbe0b;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 15px 0;
+      box-shadow: 0 5px 15px rgba(255, 190, 11, 0.2);
+    }
+
+    .bank-input-group {
+      margin: 12px 0;
+    }
+
+    .bank-input-group label {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 6px;
+      color: #ffbe0b;
+      font-weight: bold;
+    }
+
+    .bank-input-group input {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #00d9ff;
+      border-radius: 5px;
+      font-size: 14px;
+      color: #e0e0e0;
+      background: rgba(0, 217, 255, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .bank-input-group input:focus {
+      outline: none;
+      border-color: #ffbe0b;
+      box-shadow: 0 0 15px rgba(255, 190, 11, 0.3);
+      background: rgba(255, 190, 11, 0.1);
+    }
+
+    .bank-button {
+      background: linear-gradient(135deg, #ffbe0b, #ff006e) !important;
+      width: 100% !important;
+      margin: 10px 0 !important;
+      padding: 12px !important;
+      color: #000 !important;
+    }
+
+    .bank-button:hover {
+      background: linear-gradient(135deg, #ff006e, #ffbe0b) !important;
+    }
+
+    .mpesa-button {
+      background: linear-gradient(135deg, #00b651, #1aaf5d) !important;
+      color: #fff !important;
+      box-shadow: 0 5px 20px rgba(0, 182, 81, 0.4) !important;
+    }
+
+    .mpesa-button:hover {
+      background: linear-gradient(135deg, #1aaf5d, #00b651) !important;
+      box-shadow: 0 10px 30px rgba(0, 182, 81, 0.6) !important;
+    }
+
+    .balance-display {
+      background: linear-gradient(135deg, rgba(0, 217, 255, 0.2), rgba(255, 190, 11, 0.2));
+      border: 2px solid #00d9ff;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffbe0b;
+      text-shadow: 0 0 10px rgba(255, 190, 11, 0.3);
+      margin: 10px 0;
+    }
+
+    video {
+      display: none;
+    }
+
+    audio {
+      display: none;
+    }
+
+    .modal {
+      display: flex;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: linear-gradient(135deg, #0f0f2e, #1a0f3f);
+      padding: 40px;
+      border: 4px solid #00d9ff;
+      border-radius: 15px;
+      max-width: 600px;
+      text-align: center;
+      box-shadow: 0 0 50px rgba(0, 217, 255, 0.6);
+      animation: slideDown 0.5s ease;
+    }
+
+    .modal-content h2 {
+      color: #ffbe0b;
+      margin-bottom: 20px;
+      font-size: 32px;
+      text-shadow: 0 0 20px rgba(255, 190, 11, 0.4);
+    }
+
+    .modal-content h3 {
+      color: #00d9ff;
+      margin-top: 20px;
+      text-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+    }
+
+    .tutorial-text {
+      text-align: left;
+      color: #d0d0d0;
+      line-height: 1.8;
+      margin: 20px 0;
+    }
+
+    .tutorial-text p {
+      margin: 10px 0;
+      font-size: 14px;
+    }
+
+    .close {
+      color: #00d9ff;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: #ffbe0b;
+    }
+
+    .mpesa-modal {
+      display: none;
+      position: fixed;
+      z-index: 1001;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mpesa-modal-content {
+      background: linear-gradient(135deg, #0f0f2e, #1a0f3f);
+      padding: 40px;
+      border: 4px solid #00b651;
+      border-radius: 15px;
+      max-width: 500px;
+      text-align: center;
+      box-shadow: 0 0 50px rgba(0, 182, 81, 0.6);
+      animation: slideDown 0.5s ease;
+    }
+
+    .mpesa-modal-content h2 {
+      color: #00b651;
+      margin-bottom: 20px;
+      font-size: 32px;
+      text-shadow: 0 0 20px rgba(0, 182, 81, 0.4);
+    }
+
+    .mpesa-modal-content p {
+      color: #d0d0d0;
+      margin: 15px 0;
+      font-size: 14px;
+    }
+
+    .mpesa-phone-input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #00b651;
+      border-radius: 8px;
+      font-size: 16px;
+      color: #fff;
+      background: rgba(0, 182, 81, 0.1);
+      margin: 15px 0;
+      text-align: center;
+    }
+
+    .mpesa-phone-input:focus {
+      outline: none;
+      border-color: #ffbe0b;
+      box-shadow: 0 0 20px rgba(0, 182, 81, 0.4);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(196, 30, 58, 0.1);
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #c41e3a;
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a01830;
+    }
+  </style>
+  <script src="../p5.min.js"></script>
+  <script src="../addons/p5.sound.js"></script>
+  <script src="sketch.js"></script>
+</head>
+
+<body>
+  <!-- Tutorial Modal -->
+  <div id="tutorialModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeTutorial()">&times;</span>
+      <h2>💕 VALENTINE'S MINEFIELD GAME 💕</h2>
+      <video id="tutorialVideo" width="500" height="300" style="border-radius: 10px; margin: 20px 0; border: 3px solid #00d9ff;">
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <div class="tutorial-text">
+        <h3>How to Play:</h3>
+        <p>💕 <strong>1. Deposit Funds:</strong> Use M-Pesa to securely add money to your account</p>
+        <p>💕 <strong>2. Set Your Stake:</strong> Choose how much you want to bet (at least $1)</p>
+        <p>💕 <strong>3. Place Your Bet:</strong> Click the "Place Bet" button to activate</p>
+        <p>💕 <strong>4. Pick a Heart:</strong> Click on a falling heart to reveal your fate</p>
+        <p>💕 <strong>5. Win Big:</strong> 1 in 5 chance to double your stake!</p>
+      </div>
+      <button onclick="closeTutorial()" style="background: linear-gradient(135deg, #ff006e, #ffbe0b); padding: 12px 30px; font-size: 16px; color: #000;">Start Playing ❤️</button>
+    </div>
+  </div>
+
+  <!-- M-Pesa Payment Modal -->
+  <div id="mpesaModal" class="mpesa-modal">
+    <div class="mpesa-modal-content">
+      <span class="close" onclick="closeMpesaModal()">&times;</span>
+      <h2>💚 Deposit via M-Pesa 💚</h2>
+      <p>Enter your phone number to initiate the payment</p>
+      
+      <div class="bank-input-group">
+        <label>Phone Number (254XXXXXXXXX)</label>
+        <input type="tel" id="mpesaPhone" class="mpesa-phone-input" placeholder="254XXXXXXXXX" value="">
+      </div>
+
+      <div class="bank-input-group">
+        <label>Amount (KES)</label>
+        <input type="number" id="mpesaAmount" class="mpesa-phone-input" placeholder="1000" min="100" step="100" value="">
+      </div>
+
+      <button class="mpesa-button" onclick="initiateMpesaPayment()">💳 Send M-Pesa Prompt</button>
+      <p style="font-size: 12px; color: #888; margin-top: 15px;">You will receive an M-Pesa prompt on your phone. Enter your PIN to complete the transaction.</p>
+      
+      <div class="info-box" style="margin-top: 15px;">
+        <p>🔐 <strong>Secure:</strong> All transactions are encrypted and secure</p>
+        <p>⚡ <strong>Instant:</strong> Funds appear in your account immediately</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="header">
+    <h1>💝 VALENTINE'S MINEFIELD GAME 💝</h1>
+    <p class="subtitle">Love Awaits Every Heart... Double Your Fortune! 🌹</p>
+  </div>
+
+  <div class="site-description">
+    <h3>🎮 Welcome to Valentine's Minefield - The Ultimate Love & Fortune Game!</h3>
+    <p>
+      <strong>💝 What is Valentine's Minefield?</strong><br>
+      A revolutionary interactive gaming platform that combines the thrill of chance with the magic of love. 
+      Every heart that falls from the sky carries destiny, and every click could change your fortune!
+    </p>
+    <p>
+      <strong>🎯 How It Works:</strong><br>
+      Set your stake, place your bet, and watch as hearts cascade down the screen. 
+      Click any falling heart to reveal your fate. With a 50% win probability, 
+      you have a one-in-two chance to <strong>DOUBLE YOUR MONEY</strong> instantly!
+    </p>
+    <p>
+      <strong>💰 Why Play?</strong><br>
+      💚 Secure M-Pesa integration for instant deposits • 
+      ⚡ Lightning-fast payouts • 
+      🎵 Beautiful Valentine's themed experience with "Shape of You" soundtrack • 
+      🏆 Real chance to multiply your investment
+    </p>
+    <p style="background: rgba(255, 190, 11, 0.15); padding: 12px; border-radius: 8px; border-left: 4px solid #ffbe0b; margin-top: 15px;">
+      <strong>✨ Start with 5,000 KES today and begin your journey to fortune. Every click matters. Every heart counts. Are you ready?</strong>
+    </p>
+  </div>
+  
+  <div class="container">
+    <div id="p5-container"></div>
+    
+    <div class="control-panel">
+      <!-- Music Controls -->
+      <div class="control-section">
+        <h3>🎵 Shape of You</h3>
+        <button id="playMusicBtn">▶ Play Music</button>
+        <button id="pauseMusicBtn">⏸ Pause Music</button>
+        <div class="slider-group">
+          <label>Volume: <span id="volValue">60</span>%</label>
+          <input type="range" id="volumeSlider" min="0" max="100" value="60">
+        </div>
+        <div class="info-box">
+          <p>🎶 "Shape of You" by Ed Sheeran</p>
+          <p class="status" id="musicStatus">Status: Ready ♫</p>
+        </div>
+      </div>
+
+      <!-- Animation Controls -->
+      <div class="control-section">
+        <h3>✨ Game Status</h3>
+        <div class="balance-display">
+          💰 Balance: KES <span id="balanceAmount">5000.00</span>
+        </div>
+        <div class="info-box">
+          <p class="status" id="gameStatus">Status: Ready to Play 🎮</p>
+        </div>
+      </div>
+
+      <!-- M-Pesa Deposit Section -->
+      <div class="control-section">
+        <h3>💚 M-Pesa Deposit</h3>
+        
+        <button class="mpesa-button" onclick="showMpesaModal()">💳 Deposit via M-Pesa</button>
+        
+        <div class="info-box">
+          <p>✅ Secure, fast, and convenient</p>
+          <p>🔒 Your funds are protected</p>
+          <p>⚡ Instant credit to your account</p>
+        </div>
+      </div>
+
+      <!-- Betting Controls -->
+      <div class="control-section">
+        <h3>🎰 Place Your Bet</h3>
+        
+        <div class="slider-group">
+          <label>Stake Amount (KES): <span id="stakeValue">500</span></label>
+          <input type="range" id="stakeSlider" min="50" max="5000" step="50" value="500">
+        </div>
+
+        <div class="shop-section" style="margin-top: 15px;">
+          <div class="shop-item">
+            <div class="item-info">
+              <div class="item-name">Potential Win</div>
+              <div class="item-price" style="color: #ffbe0b;">KES <span id="potentialWin">1000</span> (2x)</div>
+            </div>
+          </div>
+        </div>
+
+        <button id="placeBetBtn" onclick="placeBet()">🎲 Place Bet</button>
+        
+        <div class="info-box" style="margin-top: 15px;">
+          <p><strong>💡 Win Odds:</strong> 50% chance (1 in 2)</p>
+          <p><strong>💡 Minimum Stake:</strong> KES 50</p>
+          <p id="betStatus" class="status">No active bet</p>
+        </div>
+      </div>
+
+      <!-- Game Results -->
+      <div class="control-section">
+        <h3>🏆 Latest Result</h3>
+        <div id="resultDisplay" class="info-box" style="background: rgba(0, 217, 255, 0.15); border-left-color: #00d9ff; min-height: 60px; display: flex; align-items: center; justify-content: center;">
+          <p style="text-align: center; color: #d0d0d0;">Waiting for a heart click...</p>
+        </div>
+        <button onclick="resetGame()">🔄 Reset</button>
+      </div>
+
+      <!-- Instructions -->
+      <div class="control-section">
+        <div class="info-box">
+          <p><strong>💡 How to Play:</strong></p>
+          <p>1️⃣ Set your stake amount</p>
+          <p>2️⃣ Click "Place Bet"</p>
+          <p>3️⃣ Click a falling heart</p>
+          <p>4️⃣ Win or lose!</p>
+          <button onclick="showTutorial()" style="margin-top: 10px; background: rgba(255, 20, 147, 0.3); color: #ffb6d9;">📺 Watch Tutorial</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio Element for Music -->
+  <audio id="musicElement" crossorigin="anonymous">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+</body>
+
+</html>
